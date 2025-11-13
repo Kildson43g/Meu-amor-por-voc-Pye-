@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para Pyetra — Minha Metadinha</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+  :root{--bg1:#260202;--bg2:#0b0000;--card-bg:rgba(255,255,255,0.04);--accent:#ffb6c1}
+  html,body{height:100%;margin:0;font-family:'Great Vibes',cursive;background:radial-gradient(ellipse at top left,var(--bg1),var(--bg2));color:#fff}
+  .scene{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;position:relative;overflow:hidden}/* fundo de pétalas (atrás) */ #fundo-petalas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden} .petala{position:absolute;width:18px;height:18px;background:radial-gradient(circle,#ff6b8c,#d1003f);border-radius:50% 50% 50% 0;transform:rotate(45deg);opacity:0.7;filter:blur(0.2px)}
+
+.card{position:relative;z-index:2;max-width:820px;width:100%;background:var(--card-bg);padding:28px 36px;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6);backdrop-filter:blur(6px)} .dedicatoria{font-size:36px;color:var(--accent);text-align:center;margin:0 0 18px 0;letter-spacing:0.6px;text-shadow:0 0 12px rgba(255,182,193,0.12)} .texto{font-size:22px;line-height:1.6;color:#ffeef6;white-space:pre-wrap;min-height:360px} .assinatura{margin-top:18px;text-align:right;color:#ffdfe8;font-size:20px}
+
+/* fade in para o card */ .card{opacity:0;transform:translateY(12px);animation:cardIn 700ms ease forwards 300ms} @keyframes cardIn{to{opacity:1;transform:none}}
+
+/* pequenas partículas de brilho */ .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,214,179,0.9);filter:blur(1px);opacity:0.6}
+
+@media (max-width:720px){.dedicatoria{font-size:28px}.texto{font-size:18px}} </style>
+
+</head>
+<body>
+  <div class="scene">
+    <div id="fundo-petalas"></div><div class="card" role="main">
+  <h1 class="dedicatoria">Para Pyetra, minha metadinha ❤️🩷</h1>
+  <div id="texto" class="texto" aria-live="polite"></div>
+  <div class="assinatura">— Zidane ❤️</div>
+</div>
+
+<!-- brilhos sutis -->
+<div id="brilhos" aria-hidden="true"></div>
+
+  </div><script>
+// texto dividido em parágrafos (12)
+const paragraphs = [
+  "Sabe, tem dias que eu só queria te ver, nem que fosse por um instante — só pra matar um pouco dessa saudade que insiste em morar em mim.",
+  "É estranho, mas parece que tudo perde o brilho quando tu não tá por perto. O mundo continua girando, mas o meu fica meio parado, esperando teu sorriso aparecer de novo.",
+  "Às vezes fecho os olhos e lembro da tua voz, do jeito leve que tu fala, e parece que tudo se acalma dentro de mim.",
+  "Eu queria poder te ter aqui agora, só pra te abraçar e sentir que o tempo parou um pouco pra nós.",
+  "É uma saudade boa, mas que aperta — daquelas que fazem a gente perceber o quanto alguém se tornou essencial.",
+  "Tu virou o meu pensamento constante, o motivo de eu sorrir do nada, o desejo de voltar sempre pro mesmo lugar: teus braços.",
+  "E sabe, eu tenho medo de te perder sim. Tenho medo, porque eu mudei por ti. Mudei de um jeito que nem imaginei ser possível.",
+  "Antes eu era frio, fechado, achava que nada me atingia. Mas tu me fez sentir, me fez querer que tudo desse certo.",
+  "E todas as vezes que eu digo “eu te amo”, é porque eu realmente amo. Porque eu sinto — de verdade. Eu já me senti sozinho, inseguro, insuficiente… mas o medo maior é o de te perder.",
+  "Porque eu não sei como seria sem ti. Pode parecer exagero, mas é real. Eu te amo com tudo o que sou — com o sangue, com a alma, com a vida. E eu faria de tudo por ti.",
+  "Tu virou o meu porto, o meu descanso, a pessoa que eu quero cuidar, ouvir, proteger, ver sorrir.",
+  "Então, por favor, cuida de ti. E lembra que eu tô aqui — não por costume, mas porque te amo. Porque tu é, de verdade, o meu melhor pedaço."
+];
+
+const textoEl = document.getElementById('texto');
+
+// função que digita parágrafo por parágrafo
+async function typeParagraphs(pars, el){
+  for (let p of pars){
+    await typeParagraph(p, el);
+    // pequena pausa entre parágrafos
+    await new Promise(r => setTimeout(r, 600));
+    el.innerHTML += "\n\n"; // quebra de parágrafo
+  }
+}
+
+function typeParagraph(text, el){
+  return new Promise(resolve =>{
+    let i = 0; const speed = 24; // ms por caractere
+    function step(){
+      if(i < text.length){
+        el.innerHTML += text.charAt(i);
+        i++; setTimeout(step, speed);
+      } else resolve();
+    }
+    step();
+  });
+}
+
+// iniciar digitação automático
+typeParagraphs(paragraphs, textoEl);
+
+// cria pétalas no fundo (atrás do conteúdo)
+const fundo = document.getElementById('fundo-petalas');
+for(let j=0;j<28;j++){
+  const p = document.createElement('div');
+  p.className = 'petala';
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.top = (-10 - Math.random()*20) + 'vh';
+  p.style.animationDuration = (6 + Math.random()*6) + 's';
+  p.style.animationDelay = (Math.random()*4) + 's';
+  fundo.appendChild(p);
+}
+
+// brilhos leves
+const brilhos = document.getElementById('brilhos');
+for(let b=0;b<8;b++){
+  const s = document.createElement('div');
+  s.className = 'spark';
+  s.style.left = (10 + Math.random()*80) + 'vw';
+  s.style.top = (10 + Math.random()*80) + 'vh';
+  s.style.opacity = 0.6 + Math.random()*0.4;
+  s.style.width = (4 + Math.random()*8) + 'px';
+  s.style.height = s.style.width;
+  s.style.background = 'rgba(255,214,179,0.9)';
+  s.style.position = 'absolute';
+  s.style.borderRadius = '50%';
+  s.style.filter = 'blur(1px)';
+  s.style.zIndex = 1;
+  s.style.animation = `float${b} 6s ease-in-out ${Math.random()*4}s infinite`;
+  brilhos.appendChild(s);
+  const style = document.createElement('style');
+  style.innerHTML = `@keyframes float${b}{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}`;
+  document.head.appendChild(style);
+}
+</script></body>
+</html>
